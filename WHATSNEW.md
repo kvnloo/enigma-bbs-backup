@@ -7,6 +7,8 @@ The beta releases, 0.6.3-beta and older, are in [WHATSNEW-ARCHIVE.md](WHATSNEW-A
 
 _Merged since the last release: on `master` now, and in the next release._
 
+* **Accented characters can be typed from CP437 terminals** ([#1394](https://github.com/NuSkooler/enigma-bbs/issues/1394)). Input on ANSI sessions was always read as UTF-8, so a `ü` or `é` from SyncTERM, NetRunner and the like was dropped or became the wrong character. It is now read in the encoding the session's output is sent in. A UTF-8 character split across two packets is also read whole, where it used to become an Alt key. On sessions that are not UTF-8, a single byte above `0x7F` no longer counts as an Alt key; Alt sent as Escape and the key still does, everywhere. No action needed.
+
 * **Message numbers above 9999 are no longer rounded in the message list.** A format such as `{msgNum:<4.4}`, used by the `luciano_blocktronics` theme, showed message 12345 as `12350`. A precision without a type now leaves whole numbers as they are; numbers with a fraction are limited as before. No action needed. Thanks to ardazeybek-dev for the fix.
 
 * **`oputil bso status --stale DAYS` marks nodes that are not collecting their mail** ([#755](https://github.com/NuSkooler/enigma-bbs/issues/755)). Nodes whose oldest queued entry is more than `DAYS` days old get a `yes` in a new `Stale` column. Without the option the output is unchanged. No action needed. Thanks to jeevanparajuli856 for the change. Thanks to jeevanparajuli856 for this.
